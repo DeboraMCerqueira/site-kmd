@@ -1,0 +1,233 @@
+:root {
+  --azul-eletrico: #00c6ff;
+  --ciano: #00fff2;
+  --preto: #0b0b0d;
+  --cinza: #1c1c1e;
+  --branco: #f8f9fa;
+}
+
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  color: var(--branco);
+  background: var(--preto);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* Fundo tecnológico */
+canvas#bg-animation {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 50%, #0b0b0d 0%, #050507 100%);
+}
+
+/* Header fixo e compensação */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: rgba(15, 15, 17, 0.9);
+  backdrop-filter: blur(10px);
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 10;
+  height: 70px;
+}
+
+main {
+  margin-top: 70px; /* evita sobreposição */
+}
+
+/* Logo e navegação */
+.logo {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--azul-eletrico);
+}
+.logo span {
+  color: var(--ciano);
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+.nav-links a {
+  text-decoration: none;
+  color: var(--branco);
+  transition: color 0.3s;
+}
+.nav-links a:hover {
+  color: var(--azul-eletrico);
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+/* Hero Section */
+.hero {
+   min-height: calc(100vh - 70px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 0 1rem;
+  gap: 1.5rem; /* 🔹 Novo: cria espaçamento natural entre h1, p e o botão */
+}
+.hero h1 {
+  font-size: 2.5rem;
+  color: var(--azul-eletrico);
+  text-shadow: 0 0 15px var(--azul-eletrico);
+}
+.hero p {
+  margin-top: 1rem;
+  max-width: 600px;
+  line-height: 1.6;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 2rem; /* 🔹 Aumentei o espaçamento real */
+  background: var(--azul-eletrico);
+  color: var(--preto);
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background: var(--ciano);
+  transform: translateY(-3px);
+}
+
+
+/* Seções */
+section {
+  padding: 5rem 2rem;
+  text-align: center;
+}
+
+/* Cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.card {
+  background: rgba(30, 30, 35, 0.85);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 0 15px rgba(0, 198, 255, 0.2);
+  transition: transform 0.3s;
+}
+.card:hover {
+  transform: translateY(-5px);
+}
+
+/* Projetos */
+.portfolio {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.portfolio .item {
+  background: rgba(30, 30, 35, 0.85);
+  padding: 1rem;
+  border-radius: 10px;
+  min-width: 220px;
+}
+
+/* Contato */
+form {
+  display: flex;
+  flex-direction: column;
+  max-width: 400px;
+  margin: 2rem auto;
+  gap: 1rem;
+}
+input, textarea, button {
+  padding: 0.8rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+input, textarea {
+  background: #1c1c1e;
+  color: var(--branco);
+}
+button {
+  background: var(--azul-eletrico);
+  color: var(--preto);
+  cursor: pointer;
+  font-weight: 600;
+}
+button:hover {
+  background: var(--ciano);
+}
+
+/* Socials */
+.socials a {
+  color: var(--azul-eletrico);
+  margin: 0 10px;
+  text-decoration: none;
+}
+.socials a:hover {
+  color: var(--ciano);
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 1rem;
+  background: rgba(15, 15, 17, 0.9);
+  font-size: 0.9rem;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    right: 0;
+    top: 70px;
+    background: rgba(15, 15, 17, 0.95);
+    width: 60%;
+    padding: 1rem;
+  }
+  .nav-links.active {
+    display: flex;
+  }
+  .menu-toggle {
+    display: block;
+  }
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+}
